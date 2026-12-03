@@ -61,8 +61,11 @@ dd{margin:0}
 .sheet .wochenstreifen{height:.65rem;margin-bottom:1rem}
 
 .demo-status{margin:.75rem 0 0;color:#3b5549}
+.cookie-settings{padding:.35rem 1rem;border:1px solid #c8d4ca;border-radius:.75rem;background:white}
 .cookie-option{display:flex;align-items:center;gap:.65rem;min-height:44px;cursor:pointer}
 .cookie-option input{width:1.2rem;height:1.2rem;margin:0;flex:none;accent-color:#214939}
+.cookie-settings [role="status"]{margin:0;color:#3b5549}
+.cookie-settings [role="status"]:not(:empty){padding:0 0 .45rem 1.85rem}
 
 .footer-links [aria-current="page"]{font-weight:800}
 
@@ -164,11 +167,13 @@ dd{margin:0}
 <dl><dt>Wochenplan</dt><dd>Die Auswahl im Beispielplan bleibt zunächst im geöffneten Tab. Auf Wunsch merkt sich der Browser die Auswahl über das unten beschriebene Cookie.</dd>
 <dt>Warenkorb und Bestellung</dt><dd>Produktauswahl und Bestellstatus bleiben bis zum Neuladen im geöffneten Tab. Die Testbestellung erfasst weder eine Anschrift noch Zahlungsdaten.</dd>
 <dt>Kontaktformular</dt><dd>Der eingegebene Nachrichtentext bleibt im Browser und wird beim Absenden gelöscht. Das Formular enthält keine Felder für Name oder E-Mail-Adresse. Bitte verwenden Sie nur Testdaten.</dd></dl>
-<h2>Cookies und Einwilligung</h2>
-<p>Der Shop verwendet ein optionales Cookie namens <code>wochenbogen_fortschritt</code>. Es merkt sich, welche der drei Beispielaufgaben Sie abgehakt haben. Der Browser speichert es nach Ihrer Einwilligung für sieben Tage ab dem Setzen oder der letzten Änderung des Fortschritts. Technisch kann der Browser dieses Cookie bei Anfragen an das Shop-Verzeichnis an GitHub Pages mitsenden. Wochenbogen Studio wertet den Inhalt nicht aus.</p>
-<p>Die Speicherung erfolgt nur nach Ihrer Einwilligung gemäß § 165 Abs. 3 TKG 2021 und, soweit personenbezogene Daten betroffen sind, Art. 6 Abs. 1 lit. a DSGVO. Sie können Ihre Einwilligung jederzeit unten widerrufen. Das Cookie wird dann sofort gelöscht. Der Wochenplan und der restliche Shop bleiben ohne Einwilligung nutzbar.</p>
-<label class="cookie-option" for="remember-progress"><input id="remember-progress" type="checkbox" disabled> Fortschritt sieben Tage in diesem Browser merken</label>
+<h2>Cookies und Lernfortschritt</h2>
+<p>Wenn Sie die Option unten aktivieren, speichert Ihr Browser in einem Cookie, welche Beispielaufgaben Sie abgehakt haben. Die Auswahl bleibt sieben Tage ab der Aktivierung oder Ihrer letzten Änderung im Wochenplan gespeichert. Beim Aufruf des Shops kann der Browser das Cookie an GitHub Pages mitsenden. Wochenbogen Studio wertet den Inhalt nicht aus.</p>
+<p>Grundlage für die Speicherung ist Ihre Einwilligung nach § 165 Abs. 3 TKG 2021 und, soweit personenbezogene Daten betroffen sind, nach Art. 6 Abs. 1 lit. a DSGVO. Wenn Sie das Häkchen entfernen, wird das Cookie sofort gelöscht. Der Wochenplan ist auch ohne Speicherung nutzbar.</p>
+<div class="cookie-settings">
+<label class="cookie-option" for="remember-progress"><input id="remember-progress" type="checkbox" disabled> Lernfortschritt in diesem Browser speichern</label>
 <p id="cookie-status" role="status"></p>
+</div>
 <h2>Besucherstatistik und externe Inhalte</h2>
 <p>Der Shop verwendet keine Besucheranalyse, Werbe-Cookies oder Tracking-Pixel. Die Schriften kommen vom Gerät. Wenn Sie einen externen Link öffnen, erhält der jeweilige Anbieter die Verbindungsdaten für diesen Aufruf.</p>
 <h2>Bereitstellung von Angaben und automatisierte Entscheidungen</h2>
@@ -369,12 +374,12 @@ fortschrittSpeichern.disabled = false;
 fortschrittSpeichern.addEventListener('change', () => {
   fortschrittCookieSetzen(fortschrittSpeichern.checked);
   if (!fortschrittSpeichern.checked) {
-    cookieStatus.textContent = 'Das Fortschritts-Cookie wurde gelöscht.';
+    cookieStatus.textContent = 'Die gespeicherte Auswahl wurde gelöscht.';
   } else if (gespeicherterFortschritt()) {
     cookieStatus.textContent = 'Ihr Lernfortschritt wird sieben Tage lang gespeichert.';
   } else {
     fortschrittSpeichern.checked = false;
-    cookieStatus.textContent = 'Dieser Browser hat das Fortschritts-Cookie nicht gespeichert.';
+    cookieStatus.textContent = 'Ihr Browser hat die Auswahl nicht gespeichert.';
   }
 });
 
