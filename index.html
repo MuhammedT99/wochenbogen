@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lernplaner · Shop-Vorschau</title>
+<style>*{box-sizing:border-box}
+body{overflow-wrap:anywhere;margin:0;background:#f5f7f2;color:#172c24;font:1rem/1.6 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:3px solid #934018;outline-offset:4px}
+.wrap{width:min(72rem,calc(100% - 2rem));margin:auto}
+header{border-bottom:1px solid #c8d4ca}
+nav,footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-block:1rem}
+.brand{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-decoration:none;font-size:1.2rem}
+.skip{position:absolute;top:-10rem;background:white;padding:1rem;z-index:3}
+.skip:focus{top:.5rem}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:center;padding-block:clamp(3rem,8vw,7rem)}
+h1,h2,p{margin:0 0 1rem}
+h1{font:700 clamp(2.6rem,6.2vw,5.2rem)/1.02 Georgia,serif;letter-spacing:-.045em}
+.eyebrow{color:#3b5e4c;font-weight:700}
+.lead{font-size:1.15rem;max-width:35ch}
+.buy,.actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-block:1.5rem 1rem}
+.price{font-size:1.5rem;font-weight:800}
+button{font:inherit;font-weight:700;cursor:pointer;border:1px solid #214939;border-radius:.55rem;padding:.65rem 1rem;background:#214939;color:white;min-height:44px}
+button:hover{background:#326149}
+.secondary{background:white;color:#214939}
+.secondary:hover{background:#e6eee6}
+.preview{background:#dbe9df;padding:clamp(.75rem,3vw,2rem);border-radius:1.5rem;margin:0}
+.sheet{background:white;border:1px solid #c8d4ca;border-radius:1rem;padding:1.2rem;box-shadow:0 .5rem 1.8rem #21493919}
+.sheet h2{margin-bottom:.25rem}
+.sheet ul{padding:0;margin:1rem 0;list-style:none}
+.sheet li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.6rem;padding:.65rem 0;border-top:1px solid #dbe6dc}
+small,figcaption{color:#3b5549}
+figcaption{margin-top:.75rem}
+.features{background:white;border-block:1px solid #c8d4ca;padding-block:2.5rem}
+.features ul{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;padding:0;list-style:none}
+.features strong{display:block}
+dialog{width:min(30rem,calc(100% - 2rem));max-height:calc(100% - 2rem);border:1px solid #c8d4ca;border-radius:1rem;padding:1.5rem;color:inherit;background:#fff}
+dialog::backdrop{background:#152820aa}
+dialog form{margin:0}
+.nav-actions>a{display:inline-flex;align-items:center;min-height:44px}
+.nav-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.contact{padding-block:3rem}
+.contact-intro,.contact-form{max-width:38rem}
+.contact-form{background:white;border:1px solid #c8d4ca;border-radius:1rem;padding:clamp(1rem,4vw,2rem)}
+.field{display:grid;gap:.35rem;margin-bottom:1rem}
+label{font-weight:700}
+textarea{font:inherit;color:inherit;background:#fff;width:100%;min-height:7rem;resize:vertical;border:1px solid #537465;border-radius:.5rem;padding:.65rem}
+#contact-error{margin:0;color:#8b3315}
+#contact-status{margin:0}
+#contact-status:not(:empty){margin-top:1rem;padding:.75rem;background:#e3eee5;border-radius:.5rem}
+@media(max-width:46rem){.hero,.features ul{grid-template-columns:1fr}}
+
+.infoseite{max-width:48rem;padding-block:3rem}
+.infoseite h1{font-size:clamp(2.5rem,7vw,4.5rem);overflow-wrap:anywhere;margin-bottom:1.5rem}
+.infoseite h2{margin-top:2rem}
+.footer-links{justify-content:flex-start;gap:.75rem 1.25rem}
+dt{font-weight:700;margin-top:1rem}
+dd{margin:0}
+.wochenstreifen{height:2.4rem;border-radius:.3rem;background:repeating-linear-gradient(115deg,#203f35 0 5px,#f5f2e7 5px 10px,#203f35 10px 15px,#f5f2e7 15px 20px,#ae583c 20px 34px,#f5f2e7 34px 46px)}
+.sheet .wochenstreifen{height:.65rem;margin-bottom:1rem}
+
+.demo-status{margin:.75rem 0 0;color:#3b5549}
+
+.footer-links [aria-current="page"]{font-weight:800}
+
+.lernziele input:focus-visible{outline-offset:2px}
+.lernziele label{display:flex;align-items:center;gap:.65rem;min-height:44px;font-weight:500;cursor:pointer}
+.lernziele input{width:1.2rem;height:1.2rem;margin:0;flex:none;accent-color:#214939}
+.lernziele li{align-items:center}
+
+.kalenderzeichen{position:relative;display:grid;place-items:center;width:4.5rem;height:4rem;margin:1.15rem 0;background:#214939;border-radius:.65rem}
+.kalenderzeichen::before{content:"";position:absolute;inset:.65rem 0 auto;border-top:.15rem solid white}
+.kalenderzeichen span{width:1.55rem;height:.85rem;margin-top:.35rem;border:solid white;border-width:0 0 .2rem .2rem;transform:rotate(-45deg)}
+[hidden]{display:none!important}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:24rem){.buy,.nav-actions{gap:.65rem}}
+.infoseite address{font-style:normal;margin-bottom:1rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#shop">Zum Inhalt</a>
+<header><nav class="wrap" aria-label="Hauptnavigation">
+<a class="brand" id="shopname" href="#shop">Wochenbogen</a>
+<div class="nav-actions">
+<a href="#seite-kontakt">Kontakt</a>
+<button class="secondary" id="open" type="button" aria-haspopup="dialog" aria-controls="cart">Warenkorb (<span id="count">0</span>)</button>
+</div>
+</nav></header>
+<main id="shop" tabindex="-1">
+<section class="hero wrap" aria-labelledby="titel">
+<div>
+<p class="eyebrow"><a href="#seite-ueber-uns">Wochenbogen Studio</a> · Lernplaner für Studierende</p>
+<h1 id="titel">Ihr Lernplan für die Prüfungszeit</h1>
+<p class="lead" id="produkttext">Mit Wochenbogen behalten Sie Ihre Prüfungstermine im Blick, verteilen den Lernstoff auf einzelne Tage und halten fest, welche Aufgaben Sie bereits erledigt haben.</p>
+<div class="buy"><span class="price" id="preis">19,90 €</span><button id="add" type="button" aria-haspopup="dialog" aria-controls="cart">In den Warenkorb</button></div>
+<p>Download-Version mit unbefristeter Einzellizenz.</p>
+</div>
+<figure class="preview">
+<div class="sheet">
+<div class="wochenstreifen" aria-hidden="true"></div>
+<p class="eyebrow">Produktvorschau</p>
+<h2>Beispiel eines Wochenplans</h2>
+<p>Prüfung in Statistik am 14. Dezember</p>
+<p>Markieren Sie eine Aufgabe als erledigt. Unter dem Plan sehen Sie Ihren Fortschritt.</p>
+<ul class="lernziele">
+<li><strong>Mo</strong><label><input type="checkbox" checked disabled> Grundlagen wiederholen</label></li>
+<li><strong>Mi</strong><label><input type="checkbox" disabled> Übungsaufgaben rechnen</label></li>
+<li><strong>Fr</strong><label><input type="checkbox" disabled> Probeprüfung bearbeiten</label></li>
+</ul>
+<p class="demo-status" id="fortschritt" role="status">1 von 3 Lernzielen erledigt</p>
+</div>
+<figcaption>Beispielwoche vor einer Statistikprüfung</figcaption>
+</figure>
+</section>
+<section class="features" aria-labelledby="funktionen">
+<div class="wrap">
+<h2 id="funktionen">Die Lernwoche planen</h2>
+<ul>
+<li><strong>Prüfungen eintragen</strong>Erfassen Sie die Termine Ihrer nächsten Prüfungen.</li>
+<li><strong>Lernstoff aufteilen</strong>Legen Sie für jeden Lerntag ein Thema oder Kapitel fest.</li>
+<li><strong>Aufgaben abhaken</strong>Der Wochenplan zeigt Ihnen die erledigten und offenen Aufgaben.</li>
+</ul>
+</div>
+</section>
+
+</main>
+<main class="wrap infoseite" id="seite-barrierefreiheit" hidden tabindex="-1">
+<h1>Barrierefreiheitserklärung</h1>
+<p>Wochenbogen Studio richtet die Gestaltung und Bedienung dieser Website an den Web Content Accessibility Guidelines (WCAG) 2.2, Stufe AA, aus.</p>
+<h2>Prüfung der Website</h2>
+<p>Diese Erklärung beruht auf einer Selbstbewertung vom 3. Dezember 2026. Die Prüfung umfasste manuelle Tests im Browser, die Bedienung mit Tastatur und Sprachausgabe sowie eine automatisierte Prüfung mit axe. Die geprüften Bedienabläufe waren nutzbar. Die automatisierte Prüfung meldete keine Verstöße.</p>
+<h2>Kontakt und Rückmeldungen</h2>
+<p>Auf der <a href="#seite-kontakt">Kontaktseite</a> finden Sie die Angaben zu Wochenbogen Studio. Das Formular ist Teil der Produktvorschau und versendet keine Nachrichten.</p>
+<h2>Informationen zur Marktüberwachung</h2>
+<p>Das <a href="https://sozialministeriumservice.gv.at/Marktueberwachung_digitale_Barrierefreiheit/Informationen_fuer_Verbraucherinnen/Informationen-fuer-Verbraucher-und-Verbraucherinnen.de.html">Sozialministeriumservice</a> informiert über die Meldung von Barrieren bei Angeboten, die unter das österreichische Barrierefreiheitsgesetz (BaFG) fallen.</p>
+</main>
+<main class="wrap infoseite" id="seite-datenschutz" hidden tabindex="-1">
+<h1>Datenschutzerklärung</h1>
+<h2>Verantwortlicher</h2>
+<p>Für den Besuch des Shops ist kein Konto erforderlich. Verantwortlich für den Datenschutz dieser Website ist Muhammed Tekin. Die Kontaktangaben finden Sie im <a href="#seite-impressum">Impressum</a>.</p>
+<h2>Aufruf der Website und Empfänger</h2>
+<p data-angabe="hosting">Diese Produktdemo wird über GitHub Pages bereitgestellt. Beim Seitenaufruf erhält GitHub die für die Auslieferung erforderlichen Verbindungsdaten. GitHub protokolliert die IP-Adresse der Besucher zu Sicherheitszwecken, auch wenn sie kein GitHub-Konto verwenden.</p>
+<p data-angabe="rechtsgrundlage">Rechtsgrundlage für die Bereitstellung und den Schutz des Shops ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse besteht im sicheren und zuverlässigen Betrieb der Website. Ihr Browser übermittelt die Verbindungsdaten beim Abruf. Ohne diese technischen Angaben kann die Seite nicht ausgeliefert werden.</p>
+<h2>Speicherdauer und Verarbeitung im Ausland</h2>
+<p data-angabe="speicher">Wochenbogen Studio führt kein eigenes Zugriffsprotokoll. GitHub richtet die Aufbewahrung personenbezogener Daten nach dem jeweiligen Verarbeitungszweck und gesetzlichen Pflichten. Die Dokumentation zu GitHub Pages nennt für die IP-Protokolle keine feste Speicherfrist.</p>
+<p>GitHub verarbeitet Daten unter anderem in den USA. Für internationale Übermittlungen beschreibt GitHub in seiner <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung</a> unter anderem Standardvertragsklauseln und das EU-US Data Privacy Framework. Informationen zur Protokollierung finden Sie in der <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">Dokumentation zu GitHub Pages</a>.</p>
+<h2>Datenverarbeitung im Shop</h2>
+<dl><dt>Wochenplan</dt><dd>Wenn Sie eine Aufgabe abhaken, aktualisiert sich der Lernfortschritt ausschließlich im geöffneten Browsertab. Beim Neuladen erscheint wieder der ursprüngliche Beispielplan.</dd>
+<dt>Warenkorb und Bestellung</dt><dd>Der Warenkorb speichert Ihre Auswahl bis zum Neuladen im geöffneten Tab. Die Testbestellung erfasst weder eine Anschrift noch Zahlungsdaten. Banken, Zahlungsdienste und Versandunternehmen erhalten keinen Auftrag.</dd>
+<dt>Kontaktformular</dt><dd>Ihre Eingabe bleibt in Ihrem Browser. Beim Absenden bestätigt das Formular den Test und leert das Textfeld. Es übermittelt keine Nachricht an Wochenbogen Studio.</dd></dl>
+<h2>Cookies, Besucherstatistik und Links</h2>
+<p>Der Shop selbst setzt keine Cookies und verwendet kein Programm zur Besucheranalyse. Wenn Sie einem externen Link folgen, etwa zur Datenschutzbehörde, verbindet sich Ihr Browser mit der verlinkten Website. Dabei erhält der jeweilige Anbieter die Verbindungsdaten für diesen Aufruf.</p>
+<p>Die Shopfunktionen verwenden keinen dauerhaften Browserspeicher und keine Werbepixel. Wochenbogen Studio erstellt aus Ihren Lernzielen oder Ihrem Warenkorb kein persönliches Nutzungsprofil. Die Schriften kommen von Ihrem Gerät. Beim Lesen entsteht dadurch keine zusätzliche Verbindung zu einem Schriftanbieter.</p>
+<h2>Bereitstellung von Angaben und automatisierte Entscheidungen</h2>
+<p>Für die Nutzung der Produktdemo müssen Sie keine personenbezogenen Daten in ein Formular eingeben. Es besteht dafür keine gesetzliche oder vertragliche Pflicht. Das Nachrichtenfeld ist nur erforderlich, wenn Sie den Formularablauf ausprobieren möchten. Der Shop trifft keine automatisierten Entscheidungen über Besucher und betreibt kein Profiling.</p>
+<h2>Ihre Datenschutzrechte</h2>
+<p>Sie können Auskunft über die Verarbeitung Ihrer personenbezogenen Daten verlangen. Unter den gesetzlichen Voraussetzungen haben Sie außerdem das Recht auf Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit.</p>
+<h2>Widerspruchsrecht</h2>
+<p>Wenn wir personenbezogene Daten auf Grundlage berechtigter Interessen verarbeiten, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, nach Art. 21 DSGVO Widerspruch einlegen.</p>
+<h2>Beschwerderecht</h2>
+<p>Wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer personenbezogenen Daten gegen die DSGVO verstößt, können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren. In Österreich ist das die <a href="https://www.dsb.gv.at/">Datenschutzbehörde</a>.</p>
+</main>
+<main class="wrap infoseite" id="seite-impressum" hidden tabindex="-1">
+<h1>Impressum und Offenlegung</h1>
+<h2>Wochenbogen Studio</h2>
+<p>Muhammed Tekin ist Diensteanbieter, Medieninhaber und Herausgeber dieses Shops.</p>
+<address>Studiengasse 18, Tür 4<br>1070 Wien, Österreich<br>kontakt@wochenbogen.example</address>
+<p>Die Angaben zum Medieninhaber und Herausgeber stehen gemeinsam unter der oben genannten Anschrift. Die gesetzliche Grundlage finden Sie in <a href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10000719&amp;Paragraf=24">§ 24 Mediengesetz</a>.</p>
+<h2>Das Unternehmen</h2>
+<p>Wochenbogen Studio ist als Einzelunternehmen mit Sitz in Wien und ohne Firmenbucheintrag konzipiert. Der Unternehmensgegenstand ist die Entwicklung und der Vertrieb von Software zur Lernplanung.</p>
+<dl><dt>Gewerbe</dt><dd>Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik</dd>
+<dt>Gewerbebehörde</dt><dd>Magistrat der Stadt Wien</dd>
+<dt>Vorgesehene Fachgruppe</dt><dd>Wirtschaftskammer Wien, Bereich Informationstechnologie</dd>
+<dt>Gewerbevorschrift</dt><dd>Die Gewerbeordnung 1994 finden Sie im <a href="https://www.ris.bka.gv.at/">Rechtsinformationssystem des Bundes</a>.</dd></dl>
+<h2>Offenlegung gemäß § 25 Mediengesetz</h2>
+<p>Medieninhaber ist Muhammed Tekin. Der Unternehmenssitz ist Wien. Die Website informiert über Wochenbogen Studio und den Lernplaner, insbesondere über Funktionen, Preis und Nutzungsbedingungen.</p>
+<h2>Hinweis zum Onlineangebot</h2>
+<p>Diese Website zeigt das Angebot von Wochenbogen Studio als Produktdemo. Es werden keine Kaufverträge geschlossen. Die im Impressum angegebenen Kontaktdaten sind Beispieldaten.</p>
+<h2>Links und Urheberrecht</h2>
+<p>Links zu Behörden und Rechtsquellen führen auf externe Websites. Für die Inhalte auf der verlinkten Seite ist der jeweilige Anbieter zuständig.</p>
+<p>Die Nutzungsrechte am Lernplaner sind in der <a href="#seite-lizenz">Lizenz</a> beschrieben. Die <a href="#seite-medien">Mediennachweise</a> erklären, woher die Texte und Grafiken auf dieser Website stammen.</p>
+</main>
+<main class="wrap infoseite" id="seite-kontakt" hidden tabindex="-1">
+<section id="kontakt" aria-labelledby="kontakt-titel">
+<h1 id="kontakt-titel">Kontakt</h1>
+<p class="contact-intro">Auf dieser Seite finden Sie Informationen zum Kontakt mit Wochenbogen Studio. Das Formular ist eine Vorschau und versendet keine Nachrichten. Bitte geben Sie keine persönlichen Daten ein.</p>
+<p>Fragen zur Installation auf einem zweiten Gerät beantwortet die <a href="#seite-lizenz">Softwarelizenz</a>. Wie der Shop mit Ihrer Eingabe umgeht, steht in der <a href="#seite-datenschutz">Datenschutzerklärung</a>.</p>
+<noscript><p>Für den Formulartest aktivieren Sie bitte JavaScript in Ihrem Browser.</p></noscript>
+<form class="contact-form" id="contact-form">
+<div class="field">
+<label for="contact-message">Ihre Nachricht (Pflichtfeld)</label>
+<textarea id="contact-message" required maxlength="500" aria-describedby="contact-hint"></textarea>
+<small id="contact-hint">Maximal 500 Zeichen. Ihre Eingabe bleibt in diesem Browsertab.</small>
+<p id="contact-error" hidden>Bitte geben Sie eine Testnachricht ein.</p>
+</div>
+<button id="contact-submit" type="submit" disabled>Formular testen</button>
+<p id="contact-status" role="status"></p>
+</form>
+</section>
+<h2>Wochenbogen Studio</h2>
+<address>Studiengasse 18, Tür 4<br>1070 Wien, Österreich<br>kontakt@wochenbogen.example</address>
+</main>
+<main class="wrap infoseite" id="seite-lizenz" hidden tabindex="-1">
+<h1>Lizenzbedingungen für Wochenbogen</h1>
+<p>Diese Lizenzbedingungen gelten für die Download-Version des Lernplaners Wochenbogen. Lizenzgeber ist Muhammed Tekin, handelnd unter der Geschäftsbezeichnung Wochenbogen Studio.</p>
+<h2>1. Nutzungsrechte und Laufzeit</h2>
+<p>Wochenbogen Studio räumt Ihnen mit dem Kauf ein persönliches, nicht ausschließliches und unbefristetes Nutzungsrecht an der erworbenen Version ein. Die Lizenz erlaubt die Installation und Nutzung zur persönlichen Lernplanung auf bis zu zwei eigenen Geräten gleichzeitig. Bei einem Gerätewechsel können Sie die Installation vom bisherigen Gerät auf das Ersatzgerät verlagern.</p>
+<p>Der Kaufpreis beträgt einmalig 19,90 €. Es fallen keine laufenden Lizenzgebühren an.</p>
+<h2>2. Pflichten der Lizenznehmer</h2>
+<p>Urheberrechts- und Herkunftshinweise in der Software sind beizubehalten. Die Veröffentlichung oder Verbreitung von Programmkopien sowie die Vergabe von Unterlizenzen bedürfen der Zustimmung des jeweiligen Rechteinhabers, soweit die Handlung nicht gesetzlich zulässig ist.</p>
+<p>Gesetzliche Befugnisse zur bestimmungsgemäßen Programmnutzung, zu notwendigen Anpassungen und Sicherungskopien richten sich nach <a href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10001848&amp;Paragraf=40d">§ 40d UrhG</a>. Das Recht auf Dekompilierung zur Herstellung der Interoperabilität mit einem unabhängig entwickelten Programm bleibt unter den Voraussetzungen des <a href="https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10001848&amp;Paragraf=40e">§ 40e UrhG</a> bestehen.</p>
+<h2>3. Urheberrecht und Rechtevorbehalt</h2>
+<p>Die Urheber- und sonstigen Schutzrechte am Programmcode, an der Gestaltung und an den mitgelieferten Medien verbleiben bei den jeweiligen Rechteinhabern. Der Erwerb einer Softwarelizenz berechtigt nicht dazu, die Produktkennzeichen als eigene Marke zu verwenden.</p>
+<p>Für die Texte und Grafiken auf dieser Website gelten die Angaben in den <a href="#seite-medien">Mediennachweisen</a>.</p>
+<h2>4. Eigene Lerninhalte</h2>
+<p>Sie können Ihre eigenen Lernpläne und Notizen weiterverwenden und teilen. Wochenbogen Studio erwirbt durch diese Lizenz keine Nutzungsrechte an diesen Inhalten.</p>
+<h2>5. Aktualisierungen und Gewährleistung</h2>
+<p>Der Kaufpreis umfasst die erworbene Version. Neue Hauptversionen können gesondert angeboten werden. Gesetzliche Ansprüche auf notwendige Aktualisierungen nach <a href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=20011654&amp;Paragraf=7">§ 7 VGG</a> bleiben bestehen.</p>
+<p>Bei einem Mangel können Sie nach Maßgabe der gesetzlichen Bestimmungen die Herstellung des mangelfreien Zustands verlangen. Unter den Voraussetzungen des <a href="https://ris.bka.gv.at/eli/bgbl/i/2021/175/P20/NOR40237881">§ 20 VGG</a> kommen auch Preisminderung oder Vertragsauflösung in Betracht.</p>
+<h2>6. Haftungsbeschränkung</h2>
+<p>Wochenbogen unterstützt die Organisation des Lernstoffs. Ein bestimmter Prüfungserfolg ist nicht geschuldet.</p>
+<p>Soweit gesetzlich zulässig, haftet Wochenbogen Studio bei leichter Fahrlässigkeit nicht für reine Vermögensschäden aus der Verletzung von Nebenpflichten, die für die ordnungsgemäße Vertragserfüllung nicht wesentlich sind. Die Beschränkung gilt nicht für Personenschäden, Vorsatz, grobe Fahrlässigkeit oder sonstige Fälle zwingender gesetzlicher Haftung. Gesetzliche Gewährleistungsansprüche bleiben bestehen.</p>
+</main>
+<main class="wrap infoseite" id="seite-medien" hidden tabindex="-1">
+<h1>Mediennachweise</h1>
+<p>Die Produktvorschau, die Markengrafiken und die Texte wurden für den Wochenbogen-Shop ausgearbeitet. Hier finden Sie die Angaben zu ihrer Herkunft und Verwendung.</p>
+<h2>Interaktiver Wochenplan</h2>
+<p>Der Wochenplan auf der Startseite ist eine interaktive Produktvorschau aus HTML, CSS und JavaScript. Die Statistikprüfung und die drei Lernaufgaben sind Beispiele. Sie können die Aufgaben direkt im Browser abhaken. Für die Übernahme des Quellcodes oder der Gestaltung wird keine offene Lizenz vergeben.</p>
+<h2>Kalenderzeichen und Streifenmuster</h2>
+<p>Beide Grafiken wurden für Wochenbogen entworfen und mit CSS umgesetzt. Das grüne Kalenderblatt mit Häkchen ist als App-Symbol vorgesehen. Das Streifenmuster erscheint am oberen Rand des Wochenplans. Die Softwarelizenz räumt keine Rechte ein, diese Entwürfe als eigene Unternehmenskennzeichen zu verwenden.</p>
+<p>Auf der Seite <a href="#seite-ueber-uns">Über uns</a> sind beide Entwürfe abgebildet.</p>
+<h2>Schriften</h2>
+<p>Für den Fließtext verwendet der Shop die Systemschrift Ihres Geräts. Hauptüberschriften erscheinen in Georgia, sofern die Schrift installiert ist. Andernfalls verwendet der Browser eine verfügbare Serifenschrift. Es gelten die Lizenzen der jeweiligen Schriftanbieter. Der Shop lädt keine Schriftdateien von externen Anbietern und gibt keine Schriftdateien weiter.</p>
+<h2>Texte</h2>
+<p>Produktbeschreibung, Beispielaufgaben und Informationstexte sind für diesen Shop entstanden. Die Verweise auf österreichische Gesetze führen zum Rechtsinformationssystem des Bundes. Für die Wiederveröffentlichung der Shoptexte wird keine offene Lizenz erteilt.</p>
+<h2>KI-Unterstützung bei Gestaltung und Technik</h2>
+<p>Bei der Ausarbeitung der folgenden Bestandteile kam Gemini von Google zum Einsatz.</p>
+<ul>
+<li><strong>Seitenstruktur:</strong> HTML-Aufbau der Shopseiten, Navigation und Formulare.</li>
+<li><strong>Visuelles Design:</strong> Farbgebung, Typografie und Anpassung des Layouts an unterschiedliche Bildschirmgrößen.</li>
+<li><strong>Interaktionslogik:</strong> JavaScript für den Wochenplan, den Warenkorb, die Testbestellung und das Kontaktformular.</li>
+<li><strong>Markengrafiken:</strong> Grafische Ausarbeitung des Kalenderzeichens und des wiederkehrenden Streifenmusters sowie deren Umsetzung in CSS.</li>
+</ul>
+<h2>Rechte an den Website-Inhalten</h2>
+<p>Die Angaben zur Weiterverwendung betreffen die Inhalte dieses Shops. Gesetzlich erlaubte Nutzungen bleiben möglich. Ihre eigenen Lernpläne und Notizen dürfen Sie mit Ihrer Lerngruppe teilen. Für den Lernplaner selbst gilt die <a href="#seite-lizenz">Softwarelizenz</a>.</p>
+</main>
+<main class="wrap infoseite" id="seite-ueber-uns" hidden tabindex="-1">
+<h1>Über uns</h1>
+<p>Wochenbogen Studio ist ein dreiköpfiges Team mit Sitz in Wien. Wir entwickeln Software für Studierende, die sich auf mehrere Prüfungen gleichzeitig vorbereiten.</p>
+<p>Unser Lernplaner verbindet Prüfungstermine mit einem Wochenplan für die Vorbereitung. Die Download-Version ist als Einmalkauf für 19,90 € vorgesehen.</p>
+<h2>Vom Prüfungstermin zum Wochenplan</h2>
+<p>Die Planung beginnt mit dem Prüfungstermin. Von dort aus lässt sich der Stoff auf die verbleibenden Lerntage verteilen. Für eine Statistikprüfung kann die erste Einheit den Grundlagen gelten, die zweite den Übungsaufgaben und die letzte einer Probeprüfung. Diesen Beispielplan können Sie auf der <a href="#shop">Startseite</a> ausprobieren.</p>
+<h2>Unsere Marken</h2>
+<h3>Wochenbogen (Wortmarke)</h3>
+<p>Der Name erinnert an einen Bogen Papier mit einem Plan für die ganze Woche. Er erscheint oben im Shop und im Warenkorb.</p>
+<h3>Kalenderzeichen (Bildmarke)</h3>
+<div class="kalenderzeichen" role="img" aria-label="Dunkelgrünes Kalenderblatt mit weißem Häkchen"><span aria-hidden="true"></span></div>
+<p>Das Kalenderblatt steht für die Termine, das Häkchen für erledigte Aufgaben. Das Zeichen ist als App-Symbol vorgesehen.</p>
+<h3>Streifenmuster (Mustermarke)</h3>
+<div class="wochenstreifen" role="img" aria-label="Wiederkehrende Folge aus zwei schmalen dunkelgrünen und einem breiten terrakottafarbenen Schrägstreifen auf hellem Grund"></div>
+<p>Zwei schmale grüne Streifen stehen für kurze Lerneinheiten, der breite terrakottafarbene Streifen für die anschließende Pause. Die Streifenfolge wiederholt sich am oberen Rand des Wochenplans.</p>
+<h2>Einordnung in die Nizza-Klassifikation</h2>
+<p>Alle drei Zeichen sind für herunterladbare Software zur Lernplanung vorgesehen. Diese fällt in Klasse 9 der <a href="https://nclpub.wipo.int/">Nizza-Klassifikation</a>. Die Zeichen sind nicht als Marken eingetragen.</p>
+</main>
+<footer><div class="wrap"><nav class="footer-links" aria-label="Informationen zum Shop"><a href="#seite-ueber-uns">Über uns</a> <a href="#seite-kontakt">Kontakt</a> <a href="#seite-lizenz">Lizenz</a> <a href="#seite-datenschutz">Datenschutz</a> <a href="#seite-barrierefreiheit">Barrierefreiheit</a> <a href="#seite-medien">Mediennachweise</a> <a href="#seite-impressum">Impressum</a></nav><span>Wochenbogen Studio · Produktdemo für ein Studienprojekt</span></div></footer>
+<dialog id="cart" aria-labelledby="cart-title">
+<h2 id="cart-title">Warenkorb</h2>
+<p id="summary" role="status" aria-atomic="true">Ihr Warenkorb ist leer.</p>
+<div id="hint" hidden>
+<p>Download-Version · Einmalkauf</p>
+<p>Dieser Bestellvorgang ist eine Vorschau. Es wird keine Zahlung fällig und es wird keine Lizenz ausgestellt.</p>
+<p><a href="#seite-lizenz">Lizenzbedingungen ansehen</a></p>
+</div>
+<div class="actions">
+<button id="order" type="button" hidden>Testbestellung abschließen</button>
+<button class="secondary" id="remove" type="button" hidden>Entfernen</button>
+<form method="dialog"><button class="secondary" id="close" type="submit">Schließen</button></form>
+</div>
+</dialog>
+<script>
+// Texte zwischen Anführungszeichen ändern. Beim Preis einen Punkt verwenden.
+const shopInhalte = {
+  produktname: "Wochenbogen",
+  ueberschrift: "Ihr Lernplan für die Prüfungszeit",
+  beschreibung: "Mit Wochenbogen behalten Sie Ihre Prüfungstermine im Blick, verteilen den Lernstoff auf einzelne Tage und halten fest, welche Aufgaben Sie bereits erledigt haben.",
+  preisEuro: 19.90
+};
+
+// Angaben für die öffentliche Fassung an dieser Stelle ergänzen.
+const webauftritt = {
+  hosting: "",
+  rechtsgrundlage: "",
+  speicher: ""
+};
+
+for (const feld of document.querySelectorAll('[data-angabe]')) {
+  const wert = webauftritt[feld.dataset.angabe];
+  if (wert) feld.textContent = wert;
+}
+
+const { produktname, ueberschrift, beschreibung, preisEuro } = shopInhalte;
+const preis = new Intl.NumberFormat('de-AT', {style: 'currency', currency: 'EUR'}).format(preisEuro);
+document.title = produktname + ' – Shop-Vorschau';
+
+const sichtbareInhalte = {
+  shopname: produktname,
+  titel: ueberschrift,
+  produkttext: beschreibung,
+  preis
+};
+for (const [id, text] of Object.entries(sichtbareInhalte)) {
+  document.getElementById(id).textContent = text;
+}
+const lernziele = [...document.querySelectorAll('.lernziele input')];
+const fortschritt = document.getElementById('fortschritt');
+
+function aktualisiereFortschritt() {
+  const erledigt = lernziele.filter(lernziel => lernziel.checked).length;
+  fortschritt.textContent = erledigt + ' von ' + lernziele.length + ' Lernzielen erledigt';
+}
+
+for (const lernziel of lernziele) {
+  lernziel.disabled = false;
+  lernziel.addEventListener('change', aktualisiereFortschritt);
+}
+aktualisiereFortschritt();
+
+const warenkorbArtikel = produktname + ' · ' + preis;
+
+const cart = document.getElementById('cart');
+const count = document.getElementById('count');
+const summary = document.getElementById('summary');
+const hint = document.getElementById('hint');
+const order = document.getElementById('order');
+const remove = document.getElementById('remove');
+const closeCart = document.getElementById('close');
+let hasProduct = false;
+
+function renderCart(message) {
+  count.textContent = hasProduct ? '1' : '0';
+  summary.textContent = message;
+  order.hidden = !hasProduct;
+  remove.hidden = !hasProduct;
+  hint.hidden = !hasProduct;
+}
+
+document.getElementById('open').addEventListener('click', () => {
+  renderCart(hasProduct ? warenkorbArtikel : 'Ihr Warenkorb ist leer.');
+  cart.showModal();
+});
+
+document.getElementById('add').addEventListener('click', () => {
+  hasProduct = true;
+  renderCart(warenkorbArtikel);
+  cart.showModal();
+});
+
+remove.addEventListener('click', () => {
+  hasProduct = false;
+  renderCart(produktname + ' entfernt. Ihr Warenkorb ist leer.');
+  closeCart.focus();
+});
+
+order.addEventListener('click', () => {
+  hasProduct = false;
+  renderCart('Die Testbestellung wurde abgeschlossen. Es wurde keine Zahlung ausgelöst.');
+  closeCart.focus();
+});
+
+
+const contactForm = document.getElementById('contact-form');
+const contactMessage = document.getElementById('contact-message');
+const contactStatus = document.getElementById('contact-status');
+const contactError = document.getElementById('contact-error');
+
+contactMessage.addEventListener('input', () => {
+  contactMessage.removeAttribute('aria-invalid');
+  contactMessage.setAttribute('aria-describedby', 'contact-hint');
+  contactError.hidden = true;
+  contactStatus.textContent = '';
+});
+
+contactForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  if (!contactMessage.value.trim()) {
+    contactError.hidden = false;
+    contactMessage.setAttribute('aria-invalid', 'true');
+    contactMessage.setAttribute('aria-describedby', 'contact-hint contact-error');
+    contactMessage.focus();
+    return;
+  }
+
+  contactForm.reset();
+  contactStatus.textContent = 'Formulartest abgeschlossen. Ihre Nachricht wurde nicht versendet.';
+});
+
+contactForm.noValidate = true;
+document.getElementById('contact-submit').disabled = false;
+
+const seiten = [...document.querySelectorAll('main')];
+const sprunglink = document.querySelector('.skip');
+const dialog = document.getElementById('cart');
+function seiteAnzeigen(fokus) {
+  const seite = seiten.find(main => '#' + main.id === location.hash) ?? seiten[0];
+  for (const main of seiten) main.hidden = main !== seite;
+  document.getElementById('open').hidden = seite !== seiten[0];
+  const ueberschrift = seite.querySelector('h1');
+  if (!ueberschrift.id) ueberschrift.id = seite.id + '-titel';
+  seite.setAttribute('aria-labelledby', ueberschrift.id);
+  const titel = ueberschrift.textContent;
+  document.title = seite === seiten[0] ? 'Wochenbogen · Lernplaner' : titel + ' · Wochenbogen';
+  for (const link of document.querySelectorAll('.footer-links a')) {
+    if (link.hash === '#' + seite.id) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  sprunglink.href = '#' + seite.id;
+  if (fokus) {
+    if (dialog.open) dialog.close();
+    seite.focus();
+    window.scrollTo(0, 0);
+  }
+}
+sprunglink.addEventListener('click', event => {
+  event.preventDefault();
+  document.querySelector('main:not([hidden])').focus();
+});
+window.addEventListener('hashchange', () => seiteAnzeigen(true));
+seiteAnzeigen(false);
+</script>
+</body>
+</html>
